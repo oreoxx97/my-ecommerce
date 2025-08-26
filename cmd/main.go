@@ -46,4 +46,6 @@ func main() {
 	r.POST("/companies", authUserMiddleware, companyHandler.Create)
 
 	r.Run(":8080") // http://localhost:8080
+
+	
 }
