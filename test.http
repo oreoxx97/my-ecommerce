@@ -1,0 +1,112 @@
+### Get Products
+GET http://localhost:8080/products
+
+### Create Product
+POST http://localhost:8080/products
+Content-Type: application/json
+
+{
+  "name": "Notebook",
+  "price": 150
+}
+
+### Update Product
+PUT http://localhost:8080/products/1
+Content-Type: application/json
+
+{
+  "name": "Updated Book",
+  "price": 220
+}
+
+### Delete Product
+DELETE http://localhost:8080/products/2
+
+
+
+
+### Login
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "1234"
+}
+
+### Refresh Token
+POST http://localhost:8080/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwic3ViIjoiYWRtaW4iLCJleHAiOjE3NTYzNTEzODEsImp0aSI6IjFmN2ZkMTc0LWMwN2MtNDg2NC1hNjg5LTcxMTczZTNhZmYzMiJ9.CYLgJBR3IAFvOR631pyn6AQI6RFEBwIy4KcxL1SNxB8"
+}
+
+### Logout
+POST http://localhost:8080/logout
+Content-Type: application/json
+
+{
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwic3ViIjoiYWRtaW4iLCJleHAiOjE3NTYzNTEzODgsImp0aSI6IjYyYWQ3NmI3LWUwNDctNDQzNS1iNjhhLWQwM2VhODZhMDM4YiJ9.m-oX794jZTYA1Wnu-35Wt_8qptE5U_EP1wcheai9I_0"
+}
+
+
+
+
+### Get Users
+GET http://localhost:8080/users
+
+### Create User
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "username": "johndoex",
+  "email": "john@example.comx",
+  "password": "123456"
+}
+
+### Login Alice
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "username": "alice01",
+  "password": "alice123"
+}
+
+### Login Bob
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "username": "bobby",
+  "password": "bob123"
+}
+
+### Get all companies with Alice token (ถูกต้อง)
+GET http://localhost:8080/companies
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFsaWNlMDEiLCJzdWIiOiJhbGljZTAxIiwiZXhwIjoxNzU2MDk0NDU3fQ.PpI21YMFd7MGnvkKLPmiFv7n53_xijkhWxWd3psEXgM
+X-Username: alice01
+
+### Get all companies with Bob token but X-Username = Alice (ต้อง error)
+GET http://localhost:8080/companies
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJvYmJ5Iiwic3ViIjoiYm9iYnkiLCJleHAiOjE3NTYwOTQ0NzV9._cNESMya9_hV7j-CnkdDEpfG_U9fLpMEPmY5QfT4S-4
+X-Username: alice01
+
+### Create company with Alice token
+POST http://localhost:8080/companies
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFsaWNlMDEiLCJzdWIiOiJhbGljZTAxIiwiZXhwIjoxNzU2MDk0NDU3fQ.PpI21YMFd7MGnvkKLPmiFv7n53_xijkhWxWd3psEXgM
+X-Username: alice01
+
+{
+  "name": "ACME Corp",
+  "address": "123 Main St"
+}
+
+### Get single company by ID with Alice token
+GET http://localhost:8080/companies/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImJvYmJ5Iiwic3ViIjoiYm9iYnkiLCJleHAiOjE3NTYxNzc0MjB9.JJsSmM3GD5tZ-jbxN0UOs3dPQtTFNQ6D5cJcfIGtbXA
+X-Username: bobby

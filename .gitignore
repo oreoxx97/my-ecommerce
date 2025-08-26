@@ -1,0 +1,27 @@
+# ไฟล์ binary
+/my-ecommerce
+
+# ไฟล์ build
+/bin/
+/obj/
+
+# ไฟล์ที่ Go generate ขึ้น
+/wire_gen.go
+
+# dependency directories
+/vendor/
+
+# IDE / Editor files
+*.swp
+*.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# log files
+*.log
+
+# Go test cache
+/testdata/
